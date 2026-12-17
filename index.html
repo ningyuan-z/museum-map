@@ -1529,16 +1529,13 @@ $("#rbExit").addEventListener("click",()=>{
 });
 
 /* ---------- 13. 统计 ---------- */
-const SRC_COUNT = (()=>{const set=new Set();D.forEach(d=>d.r.forEach(r=>{if(r[2])set.add(r[2])}));return set.size})();
 function buildStats(){
   const items=D.reduce((s,d)=>s+d.t.length,0);
-  const srcs=SRC_COUNT;
   const span=[Math.min(...D.map(d=>d.fy||9999)), Math.max(...D.map(d=>d.fy||0))];
   $("#stats").innerHTML=[
     ["34","省级行政区，一区一馆"],
     [items,"件代表藏品"],
     ["9","个年代断面"],
-    [srcs,"条来源链接"],
     [span[0]+"–"+span[1],"建馆年份跨度"]
   ].map(([n,l])=>'<li><span class="n">'+n+'</span><span class="l">'+l+'</span></li>').join("");
   $("#cnt").textContent=D.length+" 座";
